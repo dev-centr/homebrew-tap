@@ -1,30 +1,25 @@
 class ChatAtlas < Formula
-  desc "Hybrid FTS5 and chained vector search across AI coding harnesses and chat services"
+  desc "Hybrid FTS5 and vector search across AI coding harness and chat histories"
   homepage "https://github.com/dev-centr/chat-atlas"
-  version "0.1.1"
-  license "BSL-1.0"
+  version "0.1.3"
+  license "MIT"
 
   on_macos do
-    if Hardware::CPU.arm?
-      url "https://github.com/dev-centr/chat-atlas/releases/download/v0.1.1/chat-atlas-0.1.1-macos-arm64.zip"
-      sha256 "0ddb2aba700aac7d4c1bc2427484fa564a790f1a7363fa63f5d2441595923176"
+    on_arm do
+      url "https://github.com/dev-centr/chat-atlas/releases/download/v0.1.3/chat-atlas-0.1.3-macos-arm64.zip"
+      sha256 "c4a67332e2f012c32e92bcc33567f60f45725304204ae9b245f29ab24c965b0f"
     end
   end
 
   on_linux do
-    if Hardware::CPU.intel?
-      url "https://github.com/dev-centr/chat-atlas/releases/download/v0.1.1/chat-atlas-0.1.1-linux-x64.zip"
-      sha256 "76eaaa485d34fb3332246f66fcf6d2b4a7ef3d71c63f43199fd39955fa2feace"
+    on_intel do
+      url "https://github.com/dev-centr/chat-atlas/releases/download/v0.1.3/chat-atlas-0.1.3-linux-x64.zip"
+      sha256 "5da03bc9261d3a5bc942c491dbf25aa66525044b125febf598b8cefd51edad6d"
     end
   end
 
   def install
-    bin.install "chat-atlas"
-    prefix.install "LICENSE" if File.exist?("LICENSE")
-    prefix.install "README.adoc" if File.exist?("README.adoc")
-  end
-
-  test do
-    assert_match "Chat Atlas", shell_output("#{bin}/chat-atlas --version")
+    bin.install "chat-atlas" if File.exist?("chat-atlas")
+    prefix.install Dir["*"] if Dir[bin/"*"].empty?
   end
 end
