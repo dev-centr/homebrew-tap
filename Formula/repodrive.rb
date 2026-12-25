@@ -1,20 +1,20 @@
 class Repodrive < Formula
-  desc "Virtual filesystem daemon and drive mounter for Git history, branches, worktrees, and forge repos"
+  desc "Desktop GUI, virtual filesystem daemon, and drive mounter for Git history, branches, worktrees, and forge repos"
   homepage "https://github.com/dev-centr/repo-drive"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/dev-centr/repo-drive/releases/download/v0.2.0/repodrive-0.2.0-macos-arm64.zip"
-      sha256 "ab3c7ec64a1cb108947399f8ae0e60b15d38b310e709b71ca9ba08d9a5a8e6b5"
+      url "https://github.com/dev-centr/repo-drive/releases/download/v0.3.0/repodrive-0.3.0-macos-arm64.zip"
+      sha256 "e3ac63d86890161114cd118253ea9110eadd9cb0332d088c491ea1eb0b40200b"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/dev-centr/repo-drive/releases/download/v0.2.0/repodrive-0.2.0-linux-x64.zip"
-      sha256 "01628a90463d47c5bb709e2c52ba84ecfa1154bd4437cd77c391fd995f64bbdc"
+      url "https://github.com/dev-centr/repo-drive/releases/download/v0.3.0/repodrive-0.3.0-linux-x64.zip"
+      sha256 "f4b2ce8bc1c9c2ecfb5d6e33182439c868bf7ea2409c82345d5a52a366e49df9"
     end
   end
 
